@@ -145,9 +145,31 @@ Reqable「工具 → SSL 代理」新建规则，**行为选"绕行"**，把下�
 
 > 这 11 个域名只旁路、不解密；其余域名保持"解密"，即可正常看到明文流量。
 
+**可直接复制粘贴到 Reqable 规则编辑框**（一行一个）：
+
+```text
+rtms.alipay.com
+mgw.alipay.com
+ashort.alipay.com.cn
+os.alipayobjects.com
+mum.alibabachengdun.com
+apilocate.amap.com
+mdn.alipayobjects.com
+dataservice.alipayobjects.com
+gw.alipayobjects.com
+amdc.alipay.com.cn
+amdc-thirdparty.alipay.com
+```
+
 补充：长连接偶尔会以**裸 IP 直连**（不带域名），域名规则匹配不到它。
 若按上表配置后仍偶发断网，在抓包列表里找"目标是纯 IP 的 CONNECT"记录，
-把对应 IP 也加入旁路（实测出现过：`119.42.231.5`、`203.209.243.228`、`203.209.255.222`）。
+把对应 IP 也加入旁路。实测出现过以下裸 IP（同样可直接复制）：
+
+```text
+119.42.231.5
+203.209.243.228
+203.209.255.222
+```
 
 配置界面示意（规则以表格为准，请完整填入 11 个域名）：
 
